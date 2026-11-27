@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block body %}
+<section class="contact-section">
+  <h2>Admin Panel</h2>
+  <a href="{{ url_for('admin_add') }}" class="send-button">+ Add New Product</a>
+
+  <table border="1" cellpadding="10" style="margin:20px auto; background:white;">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Image</th>
+      <th>Category</th>
+      <th>Actions</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+      <td>{{ product.id }}</td>
+      <td>{{ product.name }}</td>
+      <td>₹{{ product.price }}</td>
+      <td>{{ product.image }}</td>
+      <td>{{ product.category }}</td>
+      <td>
+        <a href="{{ url_for('admin_edit', id=product.id) }}">Edit</a> 
+        <a href="{{ url_for('admin_delete', id=product.id) }}"></a>|
+           onclick="return confirm('Delete {{ product.name }}?')">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

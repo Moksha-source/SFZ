@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Product{% endblock %}
+
+{% block body %}
+<section class="contact-section">
+  <h2>Edit Product</h2>
+  <form method="POST" enctype="multipart/form-data" class="contact-container">
+    <label for="name">Name</label>
+    <input id="name" type="text" name="name" value="{{ product.name }}" required>
+
+    <label for="price">Price</label>
+    <input id="price" type="number" name="price" value="{{ product.price }}" required>
+
+    <label for="image">New Image</label>
+    <input id="image" type="file" name="image" accept="image/*">
+    <p>Current: {{ product.image }}</p>
+
+    <label for="category">Category</label>
+    <select id="category" name="category">
+      <option value="shirts" {% if product.category == 'shirts' %}selected{% endif %}>Shirts</option>
+      <option value="pant" {% if product.category == 'pant' %}selected{% endif %}>Pants</option>
+      <option value="nightpant" {% if product.category == 'nightpant' %}selected{% endif %}>Night Pants</option>
+    </select>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4">{{ product.description or '' }}</textarea>
+
+    <button type="submit" class="send-button">Save Changes</button>
+    <a href="{{ url_for('admin') }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

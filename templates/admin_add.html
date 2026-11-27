@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Add Product{% endblock %}
+
+{% block body %}
+<section class="contact-section">
+  <h2>Add New Product</h2>
+  <form method="POST" enctype="multipart/form-data" class="contact-container">
+    <label for="name">Name</label>
+    <input id="name" type="text" name="name" required>
+
+    <label for="price">Price</label>
+    <input id="price" type="number" name="price" required>
+
+    <label for="image">Image</label>
+    <input id="image" type="file" name="image" accept="image/*" required>
+
+    <label for="category">Category</label>
+    <select id="category" name="category">
+      <option value="shirts">Shirts</option>
+      <option value="pant">Pants</option>
+      <option value="nightpant">Night Pants</option>
+    </select>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4"></textarea>
+
+    <button type="submit" class="send-button">Add Product</button>
+    <a href="{{ url_for('admin') }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}
